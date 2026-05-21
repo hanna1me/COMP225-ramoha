@@ -18,8 +18,9 @@
   </div>
   <%# date %>
   <div class="mb-6 relative gap-y-1.5">
-    <%= form.label :event_date, "When is it?" %>
-    <%= form.date_field :event_date, class: "form-control" %>
+    <%= form.label :event_datetime, "When is it?" %>
+    <%= form.datetime_field :event_datetime, class: "form-control" %>
+    
   </div>
   <%# description %>
   <div class="relative gap-y-1.5 h-full">
@@ -37,7 +38,7 @@
                data-nested-form-target="item" 
                data-new-record="false">
           <%= req_form.hidden_field :_destroy %>
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center justify-between gap-[var(--post-gap)]">
             <label class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Requirement</label>
             <button type="button" 
                       class="p-2 text-white bg-red-600 rounded-lg hover:bg-red-500 disabled:opacity-30 disabled:cursor-not-allowed" 
@@ -59,7 +60,7 @@
         <div class="rounded-xl border border-neutral-200 bg-[var(--post-background)] p-4 dark:border-neutral-700 dark:bg-neutral-700/30 space-y-3" 
                data-nested-form-target="item" 
                data-new-record="true">
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center justify-between gap-[var(--post-gap)]">
             <label class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Requirement</label>
             <button type="button" 
                       class="p-2 text-white bg-red-600 rounded-lg hover:bg-red-500" 
@@ -90,7 +91,7 @@
   </div>
   <%# submit button %>
   <div class="mt-6 flex justify-center w-full">
-    <%= form.submit "Create Event", class: "w-full rounded-lg bg-neutral-900 px-3.5 py-2 text-sm font-medium text-white transition-all hover:bg-neutral-700",
+    <%= form.submit "Publish Event", class: "w-full rounded-lg bg-neutral-900 px-3.5 py-2 text-sm font-medium text-white transition-all hover:bg-neutral-700",
     data: (post.persisted? ? { turbo_confirm: "Confirm changes? You can re-edit your event details later." } : {}) %>
   </div>
 <% end %>

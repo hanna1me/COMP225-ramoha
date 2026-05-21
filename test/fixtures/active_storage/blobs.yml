@@ -1,0 +1,24 @@
+# Info about active storage fixtures: https://stackoverflow.com/questions/50453596/activestorage-fixtures-attachments
+# More info: https://guides.rubyonrails.org/active_storage_overview.html#adding-attachments-to-fixtures
+
+johns_picture_blob:
+  <%= ActiveStorage::FixtureSet.blob filename: "john.jpg", service_name: "test_fixtures" %>
+
+janes_picture_blob:
+  <%= ActiveStorage::FixtureSet.blob filename: "jane.jpeg", service_name: "test_fixtures" %>
+
+rupauls_picture_blob:
+  <%= ActiveStorage::FixtureSet.blob filename: "rupaul.jpg", service_name: "test_fixtures" %>
+
+rr_martin_picture_blob:
+  <%= ActiveStorage::FixtureSet.blob filename: "rr_martin.jpg", service_name: "test_fixtures" %>
+
+pb_picture_blob:
+  <%= ActiveStorage::FixtureSet.blob filename: "coo.png", service_name: "test_fixtures" %>
+
+rl_picture_blob:
+  <%= ActiveStorage::FixtureSet.blob filename: "coo.png", service_name: "test_fixtures" %>
+
+outing_club_picture_blob:
+  <%= ActiveStorage::FixtureSet.blob filename: "coo.png", service_name: "test_fixtures" %>
+

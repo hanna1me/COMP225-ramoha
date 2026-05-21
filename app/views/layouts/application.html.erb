@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html class="h-full">
   <head>
-    <title><%= content_for(:title) || "Comp225 Ramoha" %></title>
+    <title><%= content_for(:title) || "Eventshare" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Comp225 Ramoha">
+    <meta name="application-name" content="Eventshare">
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -56,7 +56,7 @@
     
           <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
         </div>
-        <div class = "px-[3%] py-10 transition-all duration-300 flex-1 items-center justify-between">
+        <div class = "p-[3%] transition-all duration-300 flex-1 items-center justify-between">
           <!-- page content -->
           <%= yield %> 
         </div>

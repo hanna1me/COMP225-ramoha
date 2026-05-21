@@ -4,15 +4,16 @@ class PostsController < ApplicationController
 
   # GET /posts or /posts.json
   def index
-    @posts = Post.all
-    sort_options = {
-      "event_date" => { event_date: :asc },
-      "date_posted" => { updated_at: :desc }
+    sort_orders = {
+      "date_posted" => { updated_at: :desc },
+      "event_datetime" => { event_datetime: :asc }
     }
-    order = sort_options[params[:sort]] || { updated_at: :desc }
-    @posts = Post.order(order)
-    @upcoming = Post.where("event_date >= ?", Date.current)
-    @past = Post.where("event_date < ?", Date.current)
+    sort_order_name = params[:sort] || "date_posted"
+    sort_order = sort_orders[sort_order_name]
+
+    @posts = Post.includes(:interestedevents).order(sort_order)
+    @upcoming = @posts.where("event_datetime >= ?", Date.current)
+    @past = @posts.where("event_datetime < ?", Date.current)
   end
 
   # GET /posts/1 or /posts/1.json
@@ -73,6 +74,6 @@ class PostsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def post_params
-      params.fetch(:post, {}).permit(:event_title, :location, :event_date, :description, requirements_attributes: [ :id, :req_description, :_destroy ])
+      params.fetch(:post, {}).permit(:event_title, :location, :event_datetime, :description, :timezone, requirements_attributes: [ :id, :req_description, :_destroy ])
     end
 end

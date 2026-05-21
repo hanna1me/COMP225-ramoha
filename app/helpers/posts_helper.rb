@@ -1,20 +1,17 @@
 module PostsHelper
-  def event_countdown_text(event_date)
-    days_until = (event_date.to_date - Date.current).to_i
-    if days_until <=0
+  def event_countdown_text(event_datetime)
+    if event_datetime < Date.current
       "this event has passed!"
-    elsif days_until > 30
-      "in 30+ days"
     else
-      "in #{pluralize(days_until, 'day')}"
+      distance_of_time_in_words_to_now(event_datetime)
     end
   end
 
-  def format_date(event_date)
-    if event_date != nil
-      event_date.strftime("%B %d, %Y")
+  def format_date(event_datetime)
+    if event_datetime != nil
+      event_datetime.strftime("%B %d, %Y @ %l:%M %P")
     else
-      event_date
+      event_datetime
     end
   end
 

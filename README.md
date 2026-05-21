@@ -1,25 +1,26 @@
-# README
+# EventShare
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## Dependencies
 
-Things you may want to cover:
+This application was created with Ruby version 3.4.8 and has the following system dependencies:
 
-* Ruby version
+* TailwindCSS
+* PostgreSQL 16.13
 
-* System dependencies
+## Gem Installation
 
-* Configuration
-Install Tailwind and associated gems with `bundle install`. To run the updated CSS alongside the Rails server, enter `bin/dev` into the command line. 
+To configure and run the application, install Tailwind and the associated gems with `bundle install`
 
-* Database creation
+## Database
 
-* Database initialization
+### Creation
 
-* How to run the test suite
+Create a database using ```bin/rails db:create```.
 
-* Services (job queues, cache servers, search engines, etc.)
+### Initialization
 
-* Deployment instructions
+Development and testing were done with PostgreSQL. Start by installing PostgreSQL [here](https://www.postgresql.org/download/). After initialization, use the following command to migrate the project's current database state to your server:
+```bin/rails db:migrate```
 
-* ...
+## Running Locally
+To run the updated CSS alongside the Rails server, enter `bin/dev` into the command line. 

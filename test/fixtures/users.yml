@@ -3,8 +3,20 @@
 john_doe:
   username: "John Doe"
 
-tester:
-  username: "Tester 1"
+jane_doe:
+  username: "Jane Doe"
 
-tester_2:
-  username: "Tester 2"
+rupaul:
+  username: "Rupaul"
+
+rr_martin:
+  username: "George Martin"
+
+rl:
+  username: "Residential Life"
+
+pb:
+  username: "Program Board"
+
+outing_club:
+  username: "Outing Club"
